@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Popup</title>
+    <style>
+        dialog{ 
+            text-align: center ;
+            height: 500px;
+            width: 500px;
+            border: white;
+            background-color: White;
+            color: #9399f3;
+            border-radius:30px;
+        }
+        #continue, #cancel{
+           border:2px solid #9399f3;
+           border-radius:50px;
+           background-color: white;
+           color: black;
+           padding: 20px;
+           font-size: 20px;
+           margin-left: 50px;
+        }
+        a{
+            text-decoration: none;
+            color:black;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body id="body">
+    <button id="pageChange" onclick="showPopUp()">Continue</button>
+    <dialog id="PopUp">
+      <h1>ARE U SURE,U WANT TO GO TO THE NEXT PAGE,iF YES CLICK ON CONTINUE BUTTON IT WILL REDIRECT U TO NEXT Page</h1>
+      <button id="continue"><a href="general.html">Continue</a></button>
+      <button id="cancel" type="button" onclick="closePopUp()">Cancel</button>
+    </dialog>
+    <script>
+        const dialog = document.getElementById("PopUp")
+        function showPopUp(){
+            dialog.show()
+        }
+        function closePopUp(){
+            dialog.close()
+        }
+    </script>
+</body>
+</html>

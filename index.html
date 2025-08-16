@@ -1,0 +1,34 @@
+<!DoCTYPE html>
+<html>
+<head>
+<title>Index</title>
+<link href="quiz.css" rel="stylesheet">
+</head>
+<body> 
+    <div class="head">
+    <center><h1 style="text-align: center; background-color: #9399f3; padding: 10px; width: 800px; border-radius:30px;"><b>Fluorescent Secondary School</b></h1></center>
+    <center><h2 style="text-align: center; background-color: bisque; width: 300px; padding: 10px; border-radius:50px ;"><b>Quiz Competition-2025</b></h2></center>
+    </div>
+    <center>
+    <div class="circle" id="crcl1"></div>
+    <div style="align-items:center" class="content" >
+        <img id="indeximg" src="https://thumbs.dreamstime.com/b/quiz-time-sign-colorful-brush-design-vector-background-quiz-time-sign-colorful-brush-strokes-125359318.jpg" width=150px height="100px">
+        <br>
+        <p style="text-align: left; background-color: #9399f3; width: 150px; padding-left: 10px; border-radius: 30px;" id="rounds"><b>Select the round</b></p>
+        <form>
+            <select id="selectRound" name="stream">
+            <option value="#" hidden>Select an option</option>
+            <option value="general.html"> General round</option>
+            <option value="buzzer.html"> Buzzer round</option>
+            <option value="Rapidfire.html"> Rapid fire round</option>
+            </select>
+        </form>
+        <br>
+        <button class="button" onclick="pageChange()"> Continue </button>
+    </div>
+    <div class="circle" id="crcl2"></div>
+    </center>
+<script src="quiz.js"></script>
+</body>
+</html>
+
