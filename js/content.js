@@ -22,7 +22,7 @@ const travel=svg(`<path class="t" d="M75 225q70-25 150 0v50H75z"/><path class="g
 const dia=(a,b,move)=>`<path class="g" d="M70 100h80v60H70z"/><path d="M70 100l15-15h80l-15 15m15-15v60l-15 15M20 162h200"/><g class="${move?'mover':''}"><circle class="r" cx="${a}" cy="${b}" r="14"/></g>${move?`<path class="ar draw" d="${move}"/>`:''}`;
 const pos={on:[110,72],in:[110,118],under:[110,185],above:[110,40],beside:[195,145],below:[110,190],over:[115,45],beneath:[110,185],underneath:[110,185],behind:[165,82],near:[195,145],'next to':[167,145],'close to':[180,145],'in front of':[100,152],inside:[110,125],outside:[200,120],by:[190,145],against:[164,145],between:[110,72],among:[110,125]};
 const moves={into:'M20 60Q70 40 105 110',onto:'M20 110Q50 30 105 68',across:'M20 70H210',through:'M20 130H210',towards:'M15 145H55',toward:'M15 145H55',to:'M15 145H60',from:'M165 130H215',off:'M115 70Q170 50 200 130','out of':'M115 115Q170 90 200 140',out:'M115 115H215',up:'M180 155V40',down:'M180 40V155',past:'M15 60H215',along:'M25 72H190',around:'M40 120C40 20 200 20 190 130S60 190 40 120',round:'M40 120C40 20 200 20 190 130S60 190 40 120'};
-const small=(w,l)=>{const m=moves[w];let p=pos[w]||(m?m.slice(1).split(/[ QHVC]/).map(Number):null);
+let small=(w,l)=>{const m=moves[w];let p=pos[w]||(m?m.slice(1).split(/[ QHVC]/).map(Number):null);
  if(!p)return svg(`<g transform="translate(60 80)">${book(0,0)}</g><text x="120" y="160" text-anchor="middle">${l||w}</text>`,w,'0 0 240 200');
  return svg(dia(p[0],p[1]||(m.includes('H')?+m.match(/M\d+ (\d+)/)[1]:100),m)+`<text x="120" y="195" text-anchor="middle">${l||w}</text>`,l||w,'0 0 240 205')};
 

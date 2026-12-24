@@ -21,7 +21,7 @@ function choreograph(){if(!G())return;
  from(q('.cover p,.cover .begin'),{y:18,autoAlpha:0,stagger:.09,delay:.35});
  from(q('.art'),{clipPath:'inset(100% 0 0 0)',duration:1.3,ease:'expo.inOut'});
  from(q('.art svg'),{scale:1.18,duration:1.8,ease:'power3.out'});
- from(q('.card,.tb:not(.tb .tb)'),{clipPath:'inset(0 100% 0 0)',x:-18,duration:1,stagger:.14,delay:.2,ease:'power4.inOut'});
+ from(q('.card,.tb:not(.tb .tb)'),{clipPath:'inset(0 100% 0 0)',x:-18,duration:1,stagger:.14,delay:.55,ease:'power4.inOut'});
  from(q('.row>button,.words button'),{y:12,autoAlpha:0,stagger:.035,delay:.55,duration:.45});
  from(q('tr'),{x:30,autoAlpha:0,stagger:.08,delay:.4});
  q('svg .draw').forEach((p,i)=>{if(!p.getTotalLength)return;const n=p.getTotalLength();gsap.fromTo(p,{strokeDasharray:n,strokeDashoffset:n},{strokeDashoffset:0,duration:1.2,delay:.4+i*.05,ease:'power2.inOut',clearProps:'strokeDasharray,strokeDashoffset'})})}
@@ -71,3 +71,8 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!notes.hidden&&!D.open)shutN
 /* Opening */
 if(G()){busy=true;label(0);gsap.timeline().set(veil,{scaleX:1,clipPath:'inset(0 0% 0 0%)'}).from('.vt>*',{y:24,autoAlpha:0,stagger:.1,duration:.5})
  .to(veil,{clipPath:'inset(0 0 100% 0)',duration:.8,ease:'expo.inOut'},'+=.25').add(()=>{choreograph();busy=false},'-=.45').set(veil,{scaleX:0})}
+/* Reading font for explanations and examples */
+const FONTS={'':'Default',"Georgia,'Times New Roman',serif":'Georgia',"Verdana,'DejaVu Sans',sans-serif":'Verdana',"'Trebuchet MS','Segoe UI',sans-serif":'Trebuchet',"'Palatino Linotype',Palatino,serif":'Palatino'};
+$('#sh').insertAdjacentHTML('afterend',`<p><label>Reading font <select id="rf">${Object.entries(FONTS).map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</select></label> <button type="button" id="rr">Reset font</button></p>`);
+const rf=$('#rf'),setFont=v=>{rf.value=v;v?document.documentElement.style.setProperty('--read',v):document.documentElement.style.removeProperty('--read');try{localStorage.setItem('readfont',v)}catch{}};
+rf.onchange=()=>setFont(rf.value);$('#rr').onclick=()=>setFont('');try{setFont(localStorage.getItem('readfont')||'')}catch{}

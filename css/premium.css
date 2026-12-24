@@ -40,3 +40,23 @@ dialog{padding:1.5rem;border:1px solid var(--gold);border-radius:4px;overscroll-
 button[aria-pressed=true]:hover:not(:disabled){background:var(--ink);color:var(--paper)}
 .words button[aria-pressed=true]:hover:not(:disabled){background:var(--lift);color:var(--ink)}
 [role=tab][aria-selected=true]:hover:not(:disabled){background:none;color:var(--red)}
+:root{--sw:#e9ddc4;--sf:#a9825a;--sl:#3b3142}
+[data-theme=midnight]{--sw:#24344f;--sf:#4a3b37;--sl:#eee6d2}
+[data-theme=botanical]{--sw:#d5dfc9;--sf:#7d7354;--sl:#21372a}
+[data-theme=ivory]{--bg:#3b3430;--paper:#fbf8f0;--lift:#fffdf8;--ink:#29242a;--red:#7a2e3a;--teal:#285e68;--sw:#f0e8d8;--sf:#b79d7c}
+main p,main td,main li,main .words,main .opts,main .say,dialog p{font-family:var(--read,var(--body))}
+svg.v{width:100%;height:auto;display:block;border-radius:4px;max-height:46vh}
+.mini{max-width:420px;margin-bottom:1rem}.lab{grid-column:1/-1;margin:1.5rem auto;max-width:640px}
+.lab select,#rf{font:inherit;padding:.4rem;background:var(--lift);color:var(--ink)}
+svg.v{background:var(--sw)!important}
+/* Tabbed lesson cards */
+#stage .tb{container-type:inline-size;padding:0;overflow:hidden;align-self:start;min-width:0;background:var(--lift);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:14px;box-shadow:var(--sh)}
+#stage .tb [role=tablist]{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:0;padding:8px;border:0;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--gold) 11%,var(--lift))}
+#stage .tb [role=tab]{grid-column:span 2;min-height:44px;margin:0;padding:.45rem .4rem;border:0;border-radius:9px;background:none;color:var(--ink);box-shadow:none;font-size:.82em;font-weight:600;line-height:1.25;translate:none}
+#stage .tb [role=tab]:nth-child(n+4){grid-column:span 3}
+#stage .tb [role=tab]::after{content:none}
+#stage .tb [role=tab]:hover:not(:disabled){background:color-mix(in srgb,var(--gold) 20%,transparent)}
+#stage .tb [role=tab][aria-selected=true]{background:var(--red);color:var(--lift);box-shadow:0 6px 14px -8px var(--red)}
+#stage .tb [role=tabpanel]{padding:1.5rem 1.6rem 1.7rem;line-height:1.75}
+#stage .tb [role=tabpanel]>:first-child{margin-top:0}#stage .tb [role=tabpanel]>:last-child{margin-bottom:0}
+@container (min-width:620px){#stage .tb [role=tablist]{grid-template-columns:repeat(5,auto)}#stage .tb [role=tab],#stage .tb [role=tab]:nth-child(n+4){grid-column:auto}}
