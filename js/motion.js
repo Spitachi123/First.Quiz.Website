@@ -3,7 +3,16 @@ let busy=false;
 const veil=$('#veil'),stage=$('#stage');
 veil.innerHTML='<div class="vt"><span></span><b></b><i></i></div>';
 const label=n=>{$('.vt span',veil).textContent=n+1;$('.vt b',veil).textContent=S[n][0]};
-const from=(t,v)=>{t=[].concat(t).filter(Boolean);t.length&&gsap.from(t,{clearProps:'opacity,visibility,transform,clipPath',duration:.8,ease:'expo.out',...v})};
+/* Entrances use the Web Animations API with explicit end states, so nothing can stay hidden afterwards */
+const EASE={'expo.inOut':'cubic-bezier(.76,0,.24,1)','power4.inOut':'cubic-bezier(.76,0,.24,1)','power3.inOut':'cubic-bezier(.65,0,.35,1)','power4.in':'cubic-bezier(.6,0,.9,.4)'};
+const from=(t,{x=0,y=0,scale,rotation,autoAlpha,clipPath,duration=.8,delay=0,stagger=0,ease})=>[].concat(t).filter(Boolean).forEach((el,i)=>{
+ const a={},z={};
+ if(x||y){a.translate=`${x}px ${y}px`;z.translate='0px 0px'}
+ if(scale){a.scale=scale;z.scale=1}
+ if(rotation){a.rotate=rotation+'deg';z.rotate='0deg'}
+ if(autoAlpha!==undefined)a.opacity=autoAlpha;
+ if(clipPath){a.clipPath=clipPath;z.clipPath=clipPath.startsWith('circle')?'circle(75% at 50% 50%)':'inset(0% 0% 0% 0%)'}
+ el.animate([a,z],{duration:duration*1000,delay:(delay+i*stagger)*1000,easing:EASE[ease]||'cubic-bezier(.16,1,.3,1)',fill:'backwards'})});
 const mask={clipPath:'inset(0 0 100% 0)',y:28};
 function choreograph(){if(!G())return;
  const q=s=>$$(s,stage);

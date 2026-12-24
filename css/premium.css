@@ -36,3 +36,7 @@ dialog{padding:1.5rem;border:1px solid var(--gold);border-radius:4px;overscroll-
 .open #tg{position:sticky;top:0;z-index:2;align-self:flex-end;min-width:44px;background:#d8b772;color:#101b32}
 #notes{z-index:25}
 @media(min-width:851px) and (max-height:780px){.quote{font-size:2.5rem;margin:.2em 0 .5em}.cover h1{font-size:3.2rem}.cover p{margin:.5em 0}}
+/* selected buttons keep their contrast while hovered */
+button[aria-pressed=true]:hover:not(:disabled){background:var(--ink);color:var(--paper)}
+.words button[aria-pressed=true]:hover:not(:disabled){background:var(--lift);color:var(--ink)}
+[role=tab][aria-selected=true]:hover:not(:disabled){background:none;color:var(--red)}
