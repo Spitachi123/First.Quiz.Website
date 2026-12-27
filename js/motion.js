@@ -69,7 +69,7 @@ $('.x',notes).onclick=shutNotes;
 $('#nt').onclick=()=>{if(!notes.hidden)return shutNotes();notes.hidden=false;if(G())from(notes,{x:40,autoAlpha:0})};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!notes.hidden&&!D.open)shutNotes()},true);
 /* Opening */
-if(G()){busy=true;label(0);gsap.timeline().set(veil,{scaleX:1,clipPath:'inset(0 0% 0 0%)'}).from('.vt>*',{y:24,autoAlpha:0,stagger:.1,duration:.5})
+if(G()){busy=true;label(cur);gsap.timeline().set(veil,{scaleX:1,clipPath:'inset(0 0% 0 0%)'}).from('.vt>*',{y:24,autoAlpha:0,stagger:.1,duration:.5})
  .to(veil,{clipPath:'inset(0 0 100% 0)',duration:.8,ease:'expo.inOut'},'+=.25').add(()=>{choreograph();busy=false},'-=.45').set(veil,{scaleX:0})}
 /* Reading font for explanations and examples */
 const FONTS={'':'Default',"Georgia,'Times New Roman',serif":'Georgia',"Verdana,'DejaVu Sans',sans-serif":'Verdana',"'Trebuchet MS','Segoe UI',sans-serif":'Trebuchet',"'Palatino Linotype',Palatino,serif":'Palatino'};

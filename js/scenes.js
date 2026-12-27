@@ -50,12 +50,21 @@ const s6=S[5][2];S[5][2]=e=>{s6(e);const w=$('.words',e),d=document.createElemen
 const s7=S[6][2];S[6][2]=e=>{s7(e);$('.practice',e).insertAdjacentHTML('afterend','<div class="card lab"><div class="row lm"></div><div class="lb"></div><p class="lf" role="status"></p></div>');const lm=$('.lm',e),lb=$('.lb',e),lf=$('.lf',e);
  const say=(ok,t)=>lf.textContent=(ok?'✓ Correct. ':'✗ Try again. ')+t;lm.innerHTML=btns(['Place the ball','Spot the mistake','Match the meaning']);
  press(lm,m=>{lf.textContent='';if(m===0){let t=0;const Z=[['under',240,182],['on',225,114],['beside',120,182]];
-   const ask=()=>{lf.textContent='';lb.innerHTML=`<h3>Put the ball <b>${Z[t][0]}</b> the chair.</h3><p>Drag it, or use the buttons.</p>${room(chair(240)+`<g class="drag" transform="translate(400 182)" style="cursor:grab;touch-action:none">${ball}</g>`,'A chair and a movable ball')}<div class="row">${btns(Z.map(z=>z[0]+' the chair'))}<button class="nx">Next task</button></div>`;
-    const svgEl=$('svg',lb),d=$('.drag',lb),set=(x,y)=>d.setAttribute('transform',`translate(${x} ${y})`),check=i=>say(i===t,i===t?`The ball is ${Z[t][0]} the chair.`:'Look at where the ball is now.');
-    $$('.row button:not(.nx)',lb).forEach((b,i)=>b.onclick=()=>{set(Z[i][1],Z[i][2]);check(i)});$('.nx',lb).onclick=()=>{t=(t+1)%3;ask()};
+   const ask=()=>{lf.textContent='';lb.innerHTML=`<h3>Put the ball <b>${Z[t][0]}</b> the chair.</h3><p>Drag it, or use the buttons.</p>${room(chair(240)+`<g class="drag" transform="translate(400 182)" style="cursor:grab;touch-action:none">${ball}</g>`,'A chair and a movable ball')}<div class="row">${btns(Z.map(z=>z[0]+' the chair'))}<button class="rz">Reset</button><button class="nx">Next task</button></div>`;
+    const svgEl=$('svg',lb),d=$('.drag',lb),H=[400,182];let pos=H.slice(),off=null;
+    svgEl.style.touchAction='none';d.setAttribute('tabindex',0);d.setAttribute('role','button');d.setAttribute('aria-label','Ball. Move with arrow keys, press Enter to drop.');
+    const set=(x,y)=>{pos=[Math.max(18,Math.min(462,x)),Math.max(18,Math.min(182,y))];d.setAttribute('transform',`translate(${pos[0]} ${pos[1]})`)};
+    /* seat spans x 198-282, its top is y 132; floor contact is y 182 */
+    const rel=([x,y])=>x>=200&&x<=272&&y>=90&&y<=140?'on':x>=215&&x<=265&&y>150?'under':y>150&&((x>=110&&x<=185)||(x>=295&&x<=370))?'beside':'';
+    const check=()=>{const r=rel(pos);if(r==='on')set(pos[0],114);else if(r)set(pos[0],182);say(r===Z[t][0],r?`The ball is ${r} the chair.`:'Place the ball on, under or beside the chair.')};
+    $$('.row button:not(.nx):not(.rz)',lb).forEach((b,i)=>b.onclick=()=>{set(Z[i][1],Z[i][2]);check()});
+    $('.nx',lb).onclick=()=>{t=(t+1)%3;ask()};$('.rz',lb).onclick=()=>{off=null;set(...H);lf.textContent=''};
     const pt=v=>new DOMPoint(v.clientX,v.clientY).matrixTransform(svgEl.getScreenCTM().inverse());
-    d.onpointerdown=v=>d.setPointerCapture(v.pointerId);d.onpointermove=v=>{if(d.hasPointerCapture(v.pointerId)){const p=pt(v);set(p.x,p.y)}};
-    d.onpointerup=v=>{const p=pt(v),i=Z.findIndex(z=>Math.hypot(p.x-z[1],p.y-z[2])<45);if(i<0){set(400,182);say(0,'Drop it on, under or beside the chair.')}else{set(Z[i][1],Z[i][2]);check(i)}}};ask()}
+    d.onpointerdown=v=>{v.preventDefault();const p=pt(v);off=[pos[0]-p.x,pos[1]-p.y];d.setPointerCapture(v.pointerId)};
+    d.onpointermove=v=>{if(!off)return;const p=pt(v);set(p.x+off[0],p.y+off[1]);d.style.filter=rel(pos)?'drop-shadow(0 0 7px #ffd56a)':''};
+    d.onpointerup=()=>{if(!off)return;off=null;d.style.filter='';check()};
+    d.onpointercancel=d.onlostpointercapture=()=>{off=null;d.style.filter=''};
+    d.onkeydown=v=>{const k={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]}[v.key];if(k){v.preventDefault();v.stopPropagation();set(pos[0]+k[0],pos[1]+k[1])}else if(v.key==='Enter'){v.preventDefault();check()}}};ask()}
   else if(m===1){const O=['We arrived at school.','Let us discuss about the plan.','She has lived here for three years.'];lb.innerHTML='<h3>Which sentence is incorrect?</h3>'+O.map(x=>`<button style="display:block;margin:.4rem 0">${x}</button>`).join('');$$('button',lb).forEach((b,i)=>b.onclick=()=>say(i===1,i===1?'Say “discuss the plan”, with no preposition.':'That sentence is correct.'))}
   else{const K=['starting point','length of time','movement to inside'],Q=[['Since 2023.',0],['Into the box.',2],['For two hours.',1]];lb.innerHTML='<h3>Match each example to its meaning.</h3>'+Q.map(q=>`<p><label>${q[0]} <select><option value="">Choose…</option>${K.map((k,i)=>`<option value="${i}">${k}</option>`).join('')}</select></label></p>`).join('')+'<button class="ck">Check answers</button> <button class="rs">Retry</button>';
    $('.ck',lb).onclick=()=>{const n=$$('select',lb).filter((s,i)=>s.value==Q[i][1]&&s.value!=='').length;say(n===3,n+' of 3 matched.')};$('.rs',lb).onclick=()=>{$$('select',lb).forEach(s=>s.value='');lf.textContent=''}}});$('button',lm).click()};

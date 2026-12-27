@@ -50,5 +50,6 @@ $('.rs',D).onclick=()=>{if(confirm('Remove all the content you added? The origin
 const sb=document.createElement('button');sb.textContent='Content Studio';sb.onclick=()=>{draw();show();D.showModal()};$('#tools').append(sb);
 apply();
 
-sync();render(0);
+cur=+(location.hash.match(/^#s([1-8])$/)||[0,1])[1]-1;sync();render(cur);
+$('#atlas').onclick=e=>e.currentTarget.href='index2.html?from='+(cur+1);
 
